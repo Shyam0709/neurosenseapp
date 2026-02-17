@@ -44,7 +44,7 @@ def start_live_monitoring(
 @router.get("/live-monitoring/data")
 def get_live_monitoring_data(
     electrode_count: int,
-    session_id: str | None = None,
+    session_id: str = None,
     user: dict = Depends(require_role(["personal"]))
 ):
     """Get live monitoring data (simulated real-time)"""
