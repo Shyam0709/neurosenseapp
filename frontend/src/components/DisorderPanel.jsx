@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Brain, HeartPulse, Moon, Stethoscope } from 'lucide-react'
 
 const MAIN_ORDER = ['insomnia', 'sleep_apnea', 'narcolepsy', 'alzheimer']
@@ -52,6 +52,9 @@ const DisorderPanel = ({ disorders }) => {
   }, [normalized])
 
   const [selected, setSelected] = useState(defaultSelected)
+  useEffect(() => {
+    setSelected(defaultSelected)
+  }, [defaultSelected])
 
   const mainCards = MAIN_ORDER.map((k) => {
     const item = normalized?.[k] || { active: false, severity: 0, subtopics: {} }
